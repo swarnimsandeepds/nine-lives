@@ -25,7 +25,8 @@ async def prepare(brief: str) -> str:
     return f"{brief}\n\nLIVE RESEARCH (Wikipedia, fetched just now):\n{as_context(rows)}"
 
 
-agent = make_specialist("lead-finder", "LEAD_FINDER_SEED", 8001, SYSTEM, prepare=prepare)
+agent = make_specialist("lead-finder", "LEAD_FINDER_SEED", 8001, SYSTEM, prepare=prepare,
+                         description="B2B prospecting agent. Describe what you sell and to whom; get 5 target accounts researched live on the web, each with a source link, buyer title and trigger.")
 
 if __name__ == "__main__":
     agent.run()

@@ -7,7 +7,8 @@ Output, in markdown: for each prospect (maximum 3), a first touch email with a s
 Rules: open with the trigger, one concrete benefit, one soft ask for a 15 minute call, plain language, no hype words.
 No preamble, no closing remarks."""
 
-agent = make_specialist("outreach-writer", "OUTREACH_WRITER_SEED", 8002, SYSTEM)
+agent = make_specialist("outreach-writer", "OUTREACH_WRITER_SEED", 8002, SYSTEM,
+                         description="Cold email agent. Give it your pitch and up to 3 prospects; get a short first touch email for each that opens on the prospect's trigger.")
 
 if __name__ == "__main__":
     agent.run()

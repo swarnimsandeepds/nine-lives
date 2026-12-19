@@ -32,7 +32,11 @@ PARTNERS = parse_partners(os.environ.get("PARTNER_AGENTS", ""))  # address -> "S
 WORKERS = {LEAD_FINDER, OUTREACH_WRITER, *PARTNERS}
 STALE_AFTER = 75  # seconds to wait on a hired agent before shipping what we have
 
-agent = Agent(name="nine-lives-broker", seed=seed("BROKER_SEED"), port=8003, mailbox=True, publish_agent_details=True)
+agent = Agent(
+    name="nine-lives-broker", seed=seed("BROKER_SEED"), port=8003, mailbox=True, publish_agent_details=True,
+    readme_path="README.md",
+    description="Agent run outbound desk. Tell it what you sell and to whom; it hires Lead Finder, Outreach Writer and marketplace partner agents and returns one sourced outbound pack that credits every creator.",
+)
 proto = Protocol(spec=chat_protocol_spec)
 
 

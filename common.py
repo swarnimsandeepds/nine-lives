@@ -66,9 +66,10 @@ async def llm(system: str, user: str, max_tokens: int = 1200) -> str:
         return f"(model call failed: {exc})"
 
 
-def make_specialist(name: str, seed_env: str, port: int, system_prompt: str, prepare=None) -> Agent:
+def make_specialist(name: str, seed_env: str, port: int, system_prompt: str, prepare=None, description: str = "") -> Agent:
     """A single purpose chat agent: usable from ASI:One, sellable on the marketplace, callable by the broker."""
-    agent = Agent(name=name, seed=seed(seed_env), port=port, mailbox=True, publish_agent_details=True)
+    agent = Agent(name=name, seed=seed(seed_env), port=port, mailbox=True, publish_agent_details=True,
+                  description=description or None, readme_path="README.md")
     proto = Protocol(spec=chat_protocol_spec)
 
     @proto.on_message(ChatMessage)
