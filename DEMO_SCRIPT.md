@@ -12,4 +12,4 @@ Before recording: all three agents running, the broker log visible in a terminal
 
 2:10 to 2:45. Switch to the BAND room. Show the stage updates the broker posted. Mention @Nine Lives Broker with a new brief, e.g. "I sell payroll software to restaurant groups with 3 to 20 locations in California." Say: "BAND is a second front door: the same Fetch.ai agents, coordinated in a shared space where humans and agents see every hire."
 
-2:45 to 3:00. Say: "Nine Lives. One sentence in, pipeline out. Built on Fetch.ai, coordinated in BAND, tested with Shelled AI, edited in AdaL. I'm Swarnim."
+2:45 to 3:00. Say: "Nine Lives. One sentence in, pipeline out. Built on Fetch.ai, coordinated in BAND. I'm Swarnim."

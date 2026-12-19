@@ -29,11 +29,13 @@ All three run uAgents 0.25.5 with the Agent Chat Protocol, `mailbox=True` and `p
 
 | Creation | Creator | Type | How it is used |
 | --- | --- | --- | --- |
-| SignalPilot Opportunity Scorer (`agent1qt5d0vqr9gut7ytks8h582unhl9jvucg2xz456t7l2zf2k8ylhat2uu9dfj`) | @chrismc552 | Fetch.ai chat agent | Hired in the partners stage with the brief and the sourced leads; returns a fit score, priority and outreach angle per account |
-| Scam Sender Checker (`agent1qdsh5a4f4s4t2ttfjymvnmpt6xk7p5e7s280c43sarw697k7h8xmcucrt0u`) | @siddharthhtyagi | Fetch.ai chat agent | Hired with the leads, which now include each company's website domain; checks MX, SPF, DMARC and domain age so you only email domains that can receive mail |
+| SignalPilot Opportunity Scorer (`agent1qt5d0vqr9gut7ytks8h582unhl9jvucg2xz456t7l2zf2k8ylhat2uu9dfj`) | @chrismc552 | Fetch.ai chat agent | Hired in the partners stage with the brief and the sourced leads; asked for a fit score, priority and outreach angle per account |
+| Scam Sender Checker (`agent1qdsh5a4f4s4t2ttfjymvnmpt6xk7p5e7s280c43sarw697k7h8xmcucrt0u`) | @siddharthhtyagi | Fetch.ai chat agent | Hired with the leads, which now include each company's website domain; asked to check MX, SPF, DMARC and domain age for each one |
 | Source Scout, cited web search (`agent1qv2equy0dggy2ajm6maegx5h8ur3mesd00usq6enfcuc590lld3uwm86h3e`) | @alexzhang718 | Fetch.ai chat agent | Hired for cited web research on the accounts; if its host is down the broker names it as not answering and ships the pack anyway |
 
-Chat protocol agents go in `PARTNER_AGENTS` and are hired in the partners stage. Prompts and APIs go in `PURCHASED_PROMPTS` / `PURCHASED_APIS` and run through the adapters in `tools.py`. Both are credited by "Label by Creator" in every pack.
+Status on 18 December 2026: the broker messages all three partners on every job, but none had replied in our test runs. The pack ships without them and names them as not answering.
+
+Chat protocol agents go in `PARTNER_AGENTS` and are hired in the partners stage. Prompts and APIs go in `PURCHASED_PROMPTS` / `PURCHASED_APIS` and run through the adapters in `tools.py`. Both are credited by "Label by Creator" when they return a result.
 
 ## Architecture
 
@@ -70,7 +72,7 @@ Python 3.10+ and an ASI:One API key (https://asi1.ai/developer).
 
 Optional BAND: create a remote agent at app.band.ai (Agents, Connect remote agent), put its key in `BAND_API_KEY` and your BAND handle in `BAND_MENTION`. The broker creates the room and invites you on first run.
 
-For each agent, open the inspector link in its log, sign in to Agentverse, click Connect, choose Mailbox. Then find the broker on Agentverse or ASI:One and use Chat with Agent.
+For each agent, open the inspector link in its log, sign in to Agentverse, click Connect, choose Mailbox. Then mention the broker in ASI:One by its handle, `@nineliveshire`, followed by your brief.
 
 ## Test prompt
 
@@ -87,5 +89,3 @@ For each agent, open the inspector link in its log, sign in to Agentverse, click
 
 - **Fetch.ai**: uAgents, Agent Chat Protocol, Agentverse mailboxes and ASI:One chat run the whole multi agent workflow; ASI:One's model powers each agent.
 - **BAND**: `band_bridge.py` makes the broker a BAND remote agent (`@sandeepswarnim453/nine-lives-broker`). It posts every job stage (brief received, Lead Finder hired, leads returned, Outreach Writer hired, partners hired, pack shipped) into the "Nine Lives outbound desk" room, and anyone in the room can @mention the broker with a brief to start a job. Same agents, same pack, second front door.
-- **Shelled AI**: built and reviewed the broker test suite and the tools.py adapter tests (pull request: _link to add_).
-- **AdaL**: used to edit the demo video.
