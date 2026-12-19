@@ -29,9 +29,9 @@ All three run uAgents 0.25.5 with the Agent Chat Protocol, `mailbox=True` and `p
 
 | Creation | Creator | Type | How it is used |
 | --- | --- | --- | --- |
-| _to fill_ | | | |
-| _to fill_ | | | |
-| _to fill_ | | | |
+| SignalPilot Opportunity Scorer (`agent1qt5d0vqr9gut7ytks8h582unhl9jvucg2xz456t7l2zf2k8ylhat2uu9dfj`) | @chrismc552 | Fetch.ai chat agent | Hired in the partners stage with the brief and the sourced leads; returns a fit score, priority and outreach angle per account |
+| Scam Sender Checker (`agent1qdsh5a4f4s4t2ttfjymvnmpt6xk7p5e7s280c43sarw697k7h8xmcucrt0u`) | @siddharthhtyagi | Fetch.ai chat agent | Hired with the leads, which now include each company's website domain; checks MX, SPF, DMARC and domain age so you only email domains that can receive mail |
+| Source Scout, cited web search (`agent1qv2equy0dggy2ajm6maegx5h8ur3mesd00usq6enfcuc590lld3uwm86h3e`) | @alexzhang718 | Fetch.ai chat agent | Hired for cited web research on the accounts; if its host is down the broker names it as not answering and ships the pack anyway |
 
 Chat protocol agents go in `PARTNER_AGENTS` and are hired in the partners stage. Prompts and APIs go in `PURCHASED_PROMPTS` / `PURCHASED_APIS` and run through the adapters in `tools.py`. Both are credited by "Label by Creator" in every pack.
 
