@@ -68,6 +68,8 @@ Python 3.10+ and an ASI:One API key (https://asi1.ai/developer).
     python outreach_writer.py # terminal 2
     python broker.py          # terminal 3
 
+Optional BAND: create a remote agent at app.band.ai (Agents, Connect remote agent), put its key in `BAND_API_KEY` and your BAND handle in `BAND_MENTION`. The broker creates the room and invites you on first run.
+
 For each agent, open the inspector link in its log, sign in to Agentverse, click Connect, choose Mailbox. Then find the broker on Agentverse or ASI:One and use Chat with Agent.
 
 ## Test prompt
@@ -84,6 +86,6 @@ For each agent, open the inspector link in its log, sign in to Agentverse, click
 ## Sponsor tools used
 
 - **Fetch.ai**: uAgents, Agent Chat Protocol, Agentverse mailboxes and ASI:One chat run the whole multi agent workflow; ASI:One's model powers each agent.
-- **BAND**: `band_bridge.py` posts every job stage into a BAND shared room and accepts briefs posted there, so the broker's hires are visible and coordinated in one space.
+- **BAND**: `band_bridge.py` makes the broker a BAND remote agent (`@sandeepswarnim453/nine-lives-broker`). It posts every job stage (brief received, Lead Finder hired, leads returned, Outreach Writer hired, partners hired, pack shipped) into the "Nine Lives outbound desk" room, and anyone in the room can @mention the broker with a brief to start a job. Same agents, same pack, second front door.
 - **Shelled AI**: built and reviewed the broker test suite and the tools.py adapter tests (pull request: _link to add_).
 - **AdaL**: used to edit the demo video.

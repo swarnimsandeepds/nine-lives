@@ -6,7 +6,12 @@ Uses BAND's Agent REST API (https://docs.band.ai): X-API-Key auth, chats and mes
 import asyncio
 import json
 import os
+import re
 import urllib.request
+
+from dotenv import load_dotenv
+
+load_dotenv()
 
 API_KEY = os.environ.get("BAND_API_KEY", "").strip()
 BASE = os.environ.get("BAND_BASE_URL", "https://api.band.ai/api/v1/agent").rstrip("/")
@@ -32,6 +37,11 @@ def _ensure_chat() -> str:
     global CHAT_ID
     if not CHAT_ID:
         CHAT_ID = _call("POST", "/chats", {"chat": {"title": "Nine Lives outbound desk"}})["data"]["id"]
+        if MENTION:  # BAND only accepts mentions of room members, so invite the person we report to
+            peers = _call("GET", "/peers").get("data", [])
+            for peer in peers:
+                if peer.get("handle") == MENTION:
+                    _call("POST", f"/chats/{CHAT_ID}/participants", {"participant": {"participant_id": peer["id"]}})
     return CHAT_ID
 
 
@@ -55,7 +65,7 @@ def _poll() -> list:
             _call("POST", f"/chats/{chat_id}/messages/{m['id']}/processed", {})
         except Exception:
             pass
-        text = (m.get("content") or "").strip()
+        text = re.sub(r"@\[\[[^\]]*\]\]|@[\w./-]+", "", m.get("content") or "").strip()  # drop @mentions of the broker
         if text and m.get("sender_type") != "Agent":
             briefs.append({"id": m["id"], "text": text, "from": m.get("sender_name", "BAND user")})
     return briefs
