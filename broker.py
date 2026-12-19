@@ -82,6 +82,8 @@ async def finish(ctx: Context, jobs: dict, key: str) -> None:
     job = jobs.pop(key)
     save(ctx, jobs)
     pack = report(job)
+    if job["stage"] == "partners":  # the core pack already went out; this is the final version with add ons
+        pack = pack.replace("# Outbound pack", "# Outbound pack, final with partner add ons", 1)
     if job["user"].startswith("band:"):
         await band_bridge.post_stage(pack, ctx.logger)
     else:
@@ -135,6 +137,11 @@ async def handle(ctx: Context, sender: str, msg: ChatMessage):
         job["outreach"] = text
         job["stage"], job["waiting"], job["tools_pending"] = "partners", list(PARTNERS), True
         save(ctx, jobs)
+        if PARTNERS or tools.adapters():  # ship the core pack now so the customer never waits on add ons
+            preview = report(job).replace("**No reply in time from:**", "**Still working:**")
+            preview += "\n\n_Partner add ons are on the way in a follow up message (up to 75 seconds)._"
+            if not job["user"].startswith("band:"):
+                await ctx.send(job["user"], chat(preview))
         await stage(ctx, key, "emails returned, partners hired: " + ("; ".join(PARTNERS.values()) or "none"))
         for addr, label in PARTNERS.items():
             await ctx.send(addr, chat(f"{job['request']}\n\nContext for your part:\n{job['leads']}"))
