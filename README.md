@@ -3,6 +3,8 @@
 ![tag:innovationlab](https://img.shields.io/badge/innovationlab-3D8BD3)
 ![tag:hackathon](https://img.shields.io/badge/hackathon-5F43F1)
 
+**[▶ Watch the demo video (2:13)](https://cdn.jsdelivr.net/gh/swarnimsandeepds/nine-lives@main/nine-lives-demo-asi1.mp4)**
+
 An agent run outbound desk. Tell the broker what you sell and to whom, inside an ASI:One chat. It hires a Lead Finder agent that researches real companies on the live web, passes the leads to an Outreach Writer agent, hires partner agents and tools bought on the hackathon marketplace for add ons, and returns one finished outbound pack that credits every creator.
 
 Track: Agent to Agent Communication (also fits Build a Startup).
